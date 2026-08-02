@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Friendship Day</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:Arial,sans-serif;
+}
+
+canvas{
+    display:block;
+}
+
+#message{
+    position:absolute;
+    width:100%;
+    top:45%;
+    text-align:center;
+    color:#ffb6c1;
+    font-size:20px;
+    font-weight:bold;
+    opacity:0;
+}
+
+#name{
+    position:absolute;
+    right:500px;
+    bottom:235px;
+    color:#ffd1dc;
+    font-size:18px;
+    font-style:italic;
+    white-space:pre-line;
+    opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="message"></div>
+
+<div id="name">
+With love,
+Sadhana ♡
+</div>
+
+<script>
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const message=document.getElementById("message");
+const name=document.getElementById("name");
+
+const cx=canvas.width/2;
+const cy=canvas.height/2;
+
+const text="♥You're a gem♥";
+
+function sleep(ms){
+    return new Promise(r=>setTimeout(r,ms));
+}
+
+async function drawHeart(scale){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#ffb6c1";
+    ctx.font="bold 12px Arial";
+    ctx.textAlign="center";
+
+    for(let i=0;i<120;i++){
+
+        let angle=i*Math.PI*2/120;
+
+        let x=16*Math.pow(Math.sin(angle),3)*scale;
+        let y=(
+            13*Math.cos(angle)
+            -5*Math.cos(2*angle)
+            -2*Math.cos(3*angle)
+            -Math.cos(4*angle)
+        )*scale;
+
+        ctx.fillText(text,cx+x,cy-y);
+
+        await sleep(30);
+    }
+
+}
+
+async function typeMessage(){
+
+    const msg="Happy Friendship Day!";
+
+    message.style.opacity=1;
+
+    for(let i=0;i<=msg.length;i++){
+
+        message.innerHTML=msg.substring(0,i);
+
+        await sleep(60);
+
+    }
+
+}
+
+async function fadeName(){
+
+    name.style.transition="opacity 1.5s";
+
+    name.style.opacity=1;
+
+}
+
+async function start(){
+
+    // First heart
+    await drawHeart(11);
+
+    // Show greeting
+    await typeMessage();
+
+    await sleep(500);
+
+    // Show your name
+    await fadeName();
+
+    await sleep(1200);
+
+    // Continue growing the heart
+    await drawHeart(12);
+
+    await sleep(300);
+
+    await drawHeart(13);
+
+    // Keep the final heart visible
+    await sleep(4000);
+
+}
+
+start();
+
+</script>
+
+</body>
+</html>
